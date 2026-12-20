@@ -149,6 +149,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+          <button type="button" id="btn-open-schedule-page" class="px-2.5 py-1.5 rounded-full bg-surface border border-accentBlue/40 text-[12px] font-semibold text-accentBlue hover:bg-surfaceInner active:scale-95 transition">⚡ 예약</button>
           <button type="button" id="btn-top-refresh" class="px-3 py-1.5 rounded-full bg-surface border border-borderSubtle text-[12px] font-semibold text-primaryText hover:bg-surfaceInner active:scale-95 transition flex items-center gap-1">
             <span id="top-refresh-icon" class="inline-block">↻</span>
             <span>새로고침</span>
@@ -1042,6 +1043,62 @@
     }
 
     function buildSeedData() {
+      const toeicDaily = [
+        ['2026-12-20', '단어 Day 1~2', '시작 전'],
+        ['2026-12-21', '단어 Day 3', '시작 전'],
+        ['2026-12-22', '12:00 스터디 단어 시험 범위 훑기 Day 1~3 | 16:00 LC OT, 파트 1 맛보기 | 18:00 RC 그래머존 유닛 1~2 | 20:00 단어 Day 1~3 틀린 것 복습', '1단계 기초'],
+        ['2026-12-23', '12:00 RC 그래머존 유닛 3, 4, 7~8, 9 | 16:00 LC 1~2강, 사람 사진 | 18:00 단어 Day 4 | 20:00 유닛 5, 6 훑기, 리뷰 테스트 1', '1단계 기초 · 목요일 시간표'],
+        ['2026-12-24', '12:00 RC 그래머존 유닛 11~14 | 16:00 LC 3~4강, 사물과 풍경 사진 | 18:00 단어 Day 5 | 20:00 유닛 10 훑기, 1단원 오답', '1단계 기초'],
+        ['2026-12-25', '12:00 RC 그래머존 유닛 15~18 | 16:00 LC 5~6강, Who, When, Where | 18:00 단어 Day 6 | 20:00 리뷰 테스트 2와 오답', '1단계 기초'],
+        ['2026-12-28', '12:00 RC 그래머존 유닛 19, 21, 22, 26, 유닛 20 훑기 | 16:00 LC 7~8강, 의문사 의문문 | 18:00 단어 Day 7', '1단계 기초'],
+        ['2026-12-29', '12:00 스터디 단어 시험 범위 훑기 Day 4~6 | 16:00 LC 파트 1과 2 다시 듣기 | 18:00 RC 그래머존 유닛 27, 유닛 23~25 훑기 | 20:00 단어 Day 8', '1단계 기초'],
+        ['2026-12-31', '12:00 RC 그래머존 유닛 28, 29, 31, 32 | 16:00 LC 9~10강, 의문사 없는 의문문 | 18:00 단어 Day 9 | 20:00 유닛 30 훑기, 리뷰 테스트 3', '1단계 기초'],
+        ['2027-01-01', '12:00 RC 그래머존 유닛 33~36 | 16:00 LC 11~12강, 기타 의문문 | 18:00 단어 Day 10 | 20:00 유닛 37', '1단계 기초'],
+        ['2027-01-02', '12:00 RC 그래머존 유닛 38~40, 리뷰 테스트 4 | 16:00 LC 13~14강, 회사 생활 | 18:00 단어 Day 11~12 | 20:00 단어 이어서', '1단계 기초'],
+        ['2027-01-04', '12:00 RC 그래머존 유닛 41~43, 46 | 16:00 LC 15~16강, 일상생활 | 18:00 단어 Day 13', '1단계 기초'],
+        ['2027-01-05', '12:00 스터디 단어 시험 범위 훑기 Day 7~9 | 16:00 LC 파트 3 다시 듣기 | 18:00 RC 그래머존 유닛 44, 45 훑기, 리뷰 테스트 5와 6 | 20:00 단어 Day 14', '1단계 기초 · 문법 종료'],
+        ['2027-01-07', '12:00 RC 그래머존 총괄 테스트 1, 실전 1회 파트 5와 6, 46문제 | 16:00 LC 17~18강, 음성 메시지와 공지 | 18:00 단어 Day 15 | 20:00 RC 강의, 파트 5와 6', '2단계 실전'],
+        ['2027-01-08', '12:00 RC 실전 1회 파트 7, 54문제 | 16:00 LC 19~20강, 방송과 연설 | 18:00 단어 Day 16 | 20:00 RC 강의, 파트 7', '2단계 실전'],
+        ['2027-01-09', '12:00 RC 실전 1회 오답, 그래머존 총괄 테스트 2 | 16:00 LC 실전 1회 파트 1과 2, 31문제 | 18:00 단어 Day 17~18 | 20:00 단어 이어서', '2단계 실전'],
+        ['2027-01-11', '12:00 RC 실전 2회 파트 5와 6, 시간 재기 | 16:00 LC 실전 1회 파트 3, 39문제 | 18:00 단어 Day 19', '2단계 실전'],
+        ['2027-01-12', '12:00 스터디 단어 시험 범위 훑기 Day 10~12 | 16:00 LC 실전 1회 파트 1~3 다시 듣기 | 18:00 RC 파트 5와 6 오답 | 20:00 단어 Day 20', '2단계 실전'],
+        ['2027-01-14', '12:00 RC 실전 2회 파트 7, 시간 재기 | 16:00 LC 실전 1회 파트 4, 30문제 | 18:00 단어 Day 21 | 20:00 RC 강의, 파트 7', '2단계 실전'],
+        ['2027-01-15', '12:00 RC 실전 2회 오답, 약한 유형 | 16:00 LC 실전 2회 파트 1과 2, 31문제 | 18:00 단어 Day 22 | 20:00 RC 강의, 약한 유형', '2단계 실전'],
+        ['2027-01-16', '12:00 RC 실전 3회 전체 120분, 채점 | 16:00 LC 실전 3회 틀린 문제 다시 듣기 | 18:00 단어 Day 23~24 | 20:00 단어 이어서', '2단계 실전'],
+        ['2027-01-18', '12:00 RC 실전 3회 오답 | 16:00 LC 실전 3회 오답 | 18:00 단어 Day 25', '2단계 실전'],
+        ['2027-01-19', '12:00 스터디 단어 시험 범위 훑기 Day 13~15 | 16:00 LC 실전 2회 파트 3, 39문제 | 18:00 RC 약한 유형 하나 | 20:00 단어 Day 26', '2단계 실전'],
+        ['2027-01-21', '12:00 RC 실전 1~3회 파트 7 틀린 지문 다시 읽기 | 16:00 LC 실전 2회 파트 4, 30문제 | 18:00 단어 Day 27 | 20:00 RC 강의, 파트 7', '2단계 실전'],
+        ['2027-01-22', '12:00 RC 실전 1~3회 파트 5와 6 틀린 문제 다시 풀기 | 16:00 LC 실전 2회 틀린 문제 다시 듣기 | 18:00 단어 Day 28 | 20:00 RC 강의, 약한 유형', '2단계 실전'],
+        ['2027-01-23', '12:00 RC 실전 4회 전체 120분, 채점 | 16:00 LC 실전 4회 틀린 문제 다시 듣기 | 18:00 단어 Day 29~30 | 20:00 단어 이어서', '2단계 실전 · 기준 500점'],
+        ['2027-01-25', '12:00 RC 실전 4회 오답 | 16:00 LC 실전 4회 오답 | 18:00 단어 복습 Day 1~15', '2단계 실전'],
+        ['2027-01-26', '12:00 스터디 단어 시험 범위 훑기 Day 16~18 | 16:00 LC 약한 파트 하나 | 18:00 RC 약한 유형 하나 | 20:00 단어 복습 Day 16~30', '2단계 실전'],
+        ['2027-01-28', '12:00 RC 실전 5회 전체 120분, 채점 | 16:00 LC 실전 5회 틀린 문제 다시 듣기 | 18:00 틀린 단어 복습 | 20:00 RC 강의, 약한 유형', '2단계 실전'],
+        ['2027-01-29', '12:00 RC 실전 5회 오답 | 16:00 LC 실전 5회 오답 | 18:00 틀린 단어 복습 | 20:00 밀린 토익 공부', '2단계 실전'],
+        ['2027-01-30', '12:00 RC 오답만 훑기 | 16:00 LC 들었던 문제 다시 듣기 | 18:00 틀린 단어 복습 | 20:00 이후 쉼', '시험 전날'],
+        ['2027-01-31', '정기 토익: 첫 시험', '기준 600점'],
+        ['2027-02-01', '토익 휴식 (시험 다음 날)', '휴식'],
+        ['2027-02-02', '12:00 스터디 단어 시험 범위 훑기 Day 19~21 | 16:00 LC 약한 파트 다시 듣기 | 18:00 RC 첫 시험에서 어려웠던 유형 하나 | 20:00 단어 2회독 Day 1~2', '3단계 실전 집중'],
+        ['2027-02-04', '12:00 RC 새 실전 1회 전체 120분, 채점 | 16:00 LC 새 실전 1회 틀린 문제 다시 듣기 | 18:00 단어 2회독 Day 3~4 | 20:00 RC 강의 1강, 약한 유형', '3단계 실전 집중'],
+        ['2027-02-05', '12:00 RC 새 실전 1회 오답 | 16:00 LC 새 실전 1회 오답 | 18:00 단어 2회독 Day 5~6 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-06', '12:00 RC 약한 유형 문제 풀기 | 16:00 LC 약한 파트 하나 | 18:00 단어 2회독 Day 7~8 | 20:00 RC 강의 1강, 약한 유형', '3단계 · 설 연휴'],
+        ['2027-02-08', '12:00 RC 약한 유형 문제 풀기 | 16:00 LC 약한 파트 하나 | 18:00 단어 2회독 Day 9~10', '3단계 · 설 연휴'],
+        ['2027-02-09', '12:00 스터디 단어 시험 범위 훑기 Day 22~24 | 16:00 LC 틀린 문제 다시 듣기 | 18:00 RC 파트 5와 6 틀린 문제 | 20:00 단어 2회독 Day 11~12', '3단계 · 설 연휴'],
+        ['2027-02-11', '12:00 RC 새 실전 2회 전체 120분, 채점 | 16:00 LC 새 실전 2회 틀린 문제 다시 듣기 | 18:00 단어 2회독 Day 13~14 | 20:00 RC 강의 1강, 약한 유형', '3단계 실전 집중'],
+        ['2027-02-12', '12:00 RC 새 실전 2회 오답 | 16:00 LC 새 실전 2회 오답 | 18:00 단어 2회독 Day 15~16 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-13', '12:00 RC 새 실전 3회 전체 120분, 채점 | 16:00 LC 새 실전 3회 틀린 문제 다시 듣기 | 18:00 단어 2회독 Day 17~18 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-15', '12:00 RC 새 실전 3회 오답 | 16:00 LC 새 실전 3회 오답 | 18:00 단어 2회독 Day 19~20', '3단계 실전 집중'],
+        ['2027-02-16', '12:00 스터디 단어 시험 범위 훑기 Day 25~27 | 16:00 LC 틀린 문제 다시 듣기 | 18:00 RC 파트 5와 6 틀린 문제 | 20:00 단어 2회독 Day 21~22', '3단계 실전 집중'],
+        ['2027-02-18', '12:00 RC 새 실전 4회 전체 120분, 채점 | 16:00 LC 새 실전 4회 틀린 문제 다시 듣기 | 18:00 단어 2회독 Day 23~24 | 20:00 RC 강의 1강, 약한 유형', '3단계 실전 집중'],
+        ['2027-02-19', '12:00 RC 새 실전 4회 오답 | 16:00 LC 새 실전 4회 오답 | 18:00 단어 2회독 Day 25~26 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-20', '12:00 RC 새 실전 5회 전체 120분, 채점 (기준 780점) | 16:00 LC 새 실전 5회 틀린 문제 다시 듣기 | 18:00 단어 2회독 Day 27~28 | 20:00 밀린 토익 공부', '3단계 · 기준 780점'],
+        ['2027-02-22', '12:00 RC 새 실전 5회 오답 | 16:00 LC 새 실전 5회 오답 | 18:00 단어 2회독 Day 29~30', '3단계 실전 집중'],
+        ['2027-02-23', '12:00 스터디 단어 시험 범위 훑기 Day 28~30 | 16:00 LC 틀린 문제 다시 듣기 | 18:00 RC 파트 5와 6 틀린 문제 | 20:00 틀린 단어 복습', '3단계 실전 집중'],
+        ['2027-02-25', '12:00 RC 가장 많이 틀린 회 다시 120분, 채점 | 16:00 LC 틀린 문제 다시 듣기 | 18:00 틀린 단어 복습 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-26', '12:00 RC 다시 푼 회 오답 | 16:00 LC 다시 푼 회 오답 | 18:00 틀린 단어 복습 | 20:00 밀린 토익 공부', '3단계 실전 집중'],
+        ['2027-02-27', '12:00 RC 오답만 훑기 | 16:00 LC 들었던 문제 다시 듣기 | 18:00 틀린 단어 복습 | 20:00 이후 쉼', '시험 전날'],
+        ['2027-02-28', '정기 토익: 목표 시험', '목표 850점']
+      ];
+
       return {
         settings: {
           term: { title: '겨울방학', start: '2026-12-22', end: '2027-02-28' },
@@ -1054,32 +1111,42 @@
             events: [{ t: '14:00', title: '약속', cat: 'personal' }],
             keep: false,
             note: '12/26 약속 때문에 12/23(수)와 공부 일정 교환'
+          },
+          '2027-02-01': {
+            events: [{ t: '', title: '토익 휴식 (시험 다음 날)', cat: 'personal' }],
+            cancelled: ['토익 RC', '토익 LC', '토익 단어', '논문 초록, 단어 복습'],
+            note: '첫 시험 다음 날 토익 휴식'
           }
         },
         swaps: [
           { from: '2026-12-26', to: '2026-12-23' }
         ],
         periods: [
-          { id: 'pd_1', title: '그래머존 중등 필수 46유닛', cat: 'school', start: '2026-12-22', end: '2027-01-12' }
+          { id: 'pd_1', title: '그래머존 46개 유닛 (1단계 기초)', cat: 'school', start: '2026-12-22', end: '2027-01-05' },
+          { id: 'pd_2', title: '설 연휴 (쉬면 그 주 쉬는 날로 이동)', cat: 'personal', start: '2027-02-06', end: '2027-02-09' }
         ],
         tasks: [
           { id: 'tk_1', title: '경제 연구 학회 첫 주 제출 (월별 계획표·자기소개서·희망 대학원)', cat: 'school', end: '2026-12-22' },
-          { id: 'tk_2', title: '한나 선생님 첫토익 LC 20강 (하루 2강)', cat: 'school', end: '2027-01-08' },
-          { id: 'tk_3', title: '장종훈 선생님 토익 스타트 Reading (필요한 강만)', cat: 'school', end: '2027-01-22' },
-          { id: 'tk_4', title: '모의고사 점검 (기준 500점)', cat: 'school', end: '2027-01-23' },
-          { id: 'tk_5', title: '해커스 기초 보카 30Day 완료', cat: 'personal', end: '2027-01-26' },
-          { id: 'tk_6', title: '첫 토익 시험 (기준 600점)', cat: 'school', end: '2027-01-31' },
-          { id: 'tk_7', title: '모의고사 점검 (기준 780점)', cat: 'school', end: '2027-02-20' },
-          { id: 'tk_8', title: '목표 토익 시험 (목표 850점)', cat: 'school', end: '2027-02-28' }
+          { id: 'tk_2', title: '해커스 첫토익 LC 완강 (한나 선생님)', cat: 'school', end: '2027-01-08' },
+          { id: 'tk_3', title: '해커스 토익 스타트 Reading (장종훈 선생님, 1/7부터 필요한 강만)', cat: 'school', end: '2027-01-31' },
+          { id: 'tk_4', title: '모의고사 점수 확인 (기준 500점)', cat: 'school', end: '2027-01-23' },
+          { id: 'tk_5', title: '해커스 기출 보카 30Day 1회독 완료', cat: 'personal', end: '2027-01-26' },
+          { id: 'tk_6', title: '새 실전 문제집 5회분 준비 (2/4부터 사용)', cat: 'personal', end: '2027-01-31' },
+          { id: 'tk_7', title: '정기 토익 첫 시험 (기준 600점)', cat: 'school', end: '2027-01-31' },
+          { id: 'tk_8', title: '모의고사 점수 확인 (기준 780점)', cat: 'school', end: '2027-02-20' },
+          { id: 'tk_9', title: '정기 토익 목표 시험 (목표 850점)', cat: 'school', end: '2027-02-28' }
         ],
         plans: [
           { id: 'pl_overdue', date: '2026-12-11', title: '후생경제학 예제풀기', note: '마감: 12월 11일 금요일 자정', done: false, cat: 'study' },
-          { id: 'pl_1', date: '2026-12-22', title: '그래머존 중등 필수 Unit 1~3', note: '50분 공부 / 10분 휴식', done: false, cat: 'study' },
-          { id: 'pl_2', date: '2026-12-22', title: '한나 선생님 첫토익 LC 1~2강', note: '하루 2강', done: false, cat: 'study' },
-          { id: 'pl_3', date: '2026-12-22', title: '경제 연구 학회 첫 주 제출물 점검', note: '션502호 제출', done: false, cat: 'grad' },
-          { id: 'pl_4', date: '2026-12-23', title: '그래머존 중등 필수 Unit 4~6', note: '교환 공부일', done: false, cat: 'study' },
-          { id: 'pl_5', date: '2026-12-23', title: '한나 선생님 첫토익 LC 3~4강', note: '하루 2강', done: false, cat: 'study' },
-          { id: 'pl_6', date: '2027-01-14', title: '장종훈 선생님 토익 스타트 Reading', note: '필요한 강만 선택 수강', done: false, cat: 'study' }
+          { id: 'pl_club_1', date: '2026-12-22', title: '경제 연구 학회 첫 주 제출물 점검', note: '션502호 제출', done: false, cat: 'grad' },
+          ...toeicDaily.map(([date, title, note], idx) => ({
+            id: `pl_toeic_${idx + 1}`,
+            date,
+            title,
+            note,
+            done: false,
+            cat: 'study'
+          }))
         ],
         study: {
           weeks: {
@@ -1090,8 +1157,9 @@
           }
         },
         memory: [
-          { id: 'm1', text: '강남대학교 경제학과 재학 중 · 금융권 취업과 대학원 준비' },
-          { id: 'm2', text: '겨울방학 기본 공부 장소: 학교 도서관 1층 열람실 (50분 공부 / 10분 휴식)' }
+          { id: 'm1', text: '강남대학교 경제금융학과 재학 중 · 고려대·서울대 경제학 대학원 진학 준비' },
+          { id: 'm2', text: '겨울방학 기본 공부 장소: 학교 도서관 1층 열람실 (50분 공부 / 10분 휴식)' },
+          { id: 'm3', text: '토익 목표: 현재 240점 -> 1/31 첫 시험 600점 -> 2/28 목표 850점 (밀린 공부는 20시 보충 칸에서만 만회)' }
         ],
         weather: {
           place: '용인시 기흥구',
@@ -3383,6 +3451,12 @@
         }
       });
 
+      const schedBtn = document.getElementById('btn-open-schedule-page');
+      if (schedBtn) {
+        schedBtn.addEventListener('click', () => {
+          window.open(`${location.pathname}?page=schedule`, '_blank');
+        });
+      }
       document.getElementById('btn-top-refresh').addEventListener('click', refreshLiveNewsAndMarket);
       document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
       document.getElementById('fab-quick-chat').addEventListener('click', () => openModal('modal-quick-sheet'));
@@ -3870,8 +3944,95 @@
       });
     }
 
+
+    // =========================================================================
+    // 14. SCHEDULED ACTIONS PAGE (?page=schedule) & KST DAILY LOG AUTO-PURGE
+    // =========================================================================
+    const SCHEDULE_LOG_KEY = 'pix_scheduled_items_v1';
+
+    function purgeOldScheduledLogsKST() {
+      const todayKst = getRealTodayStr();
+      let items = [];
+      try {
+        const raw = localStorage.getItem(SCHEDULE_LOG_KEY);
+        items = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(items)) items = [];
+      } catch (e) {
+        items = [];
+      }
+      const kept = items.filter(it => it && typeof it.date === 'string' && it.date >= todayKst);
+      if (kept.length !== items.length) {
+        try { localStorage.setItem(SCHEDULE_LOG_KEY, JSON.stringify(kept)); } catch (e) {}
+      }
+      return kept;
+    }
+
+    function recordScheduledLogKST(title, content, updatedAt) {
+      const todayKst = getRealTodayStr();
+      const items = purgeOldScheduledLogsKST();
+      const id = `${todayKst}_${title}`;
+      const filtered = items.filter(it => it.id !== id);
+      filtered.unshift({ id, date: todayKst, title, content, updatedAt: updatedAt || todayKst });
+      try { localStorage.setItem(SCHEDULE_LOG_KEY, JSON.stringify(filtered)); } catch (e) {}
+      return filtered;
+    }
+
+    async function renderScheduleDedicatedPage() {
+      const todayKst = getRealTodayStr();
+      purgeOldScheduledLogsKST();
+      await loadGitHubDataFeeds(true);
+
+      const w = appData.weather || {};
+      const m = appData.market || {};
+      const ec = (appData.news?.economy || []).map(x => `• ${x.headline}`).join('\n');
+      const ai = (appData.news?.ai || []).map(x => `• ${x.headline}`).join('\n');
+      const q = (appData.quotes || [])[0] || {};
+      const syncTime = appData.lastGitHubSync || todayKst;
+
+      if (w.detail || w.temp) recordScheduledLogKST('🌤️ 용인시 기흥구 날씨', w.detail || `${w.sky} (${w.temp}) · 강수 ${w.pop} · 미세먼지 ${w.dust}`, w.updated || syncTime);
+      if (m.summary) recordScheduledLogKST('📈 국내외 증시 시황', m.summary, m.updated || syncTime);
+      if (ec) recordScheduledLogKST('📰 경제 시사', ec, syncTime);
+      if (ai) recordScheduledLogKST('🤖 AI 산업 이슈', ai, syncTime);
+      if (q.quote) recordScheduledLogKST('📖 오늘의 영어 문장', `"${q.quote}"\n${q.translation || ''}`, syncTime);
+
+      const logs = purgeOldScheduledLogsKST();
+      document.body.innerHTML = `
+        <div class="w-full max-w-[480px] mx-auto min-h-screen bg-bgBase sm:border-x border-borderSubtle flex flex-col p-4 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+            <div>
+              <p class="text-[12px] text-secondaryText">${escHtml(fmtFullKor(todayKst))} (KST)</p>
+              <h1 class="text-[19px] font-bold text-primaryText mt-0.5">⚡ 픽스 예약 브리핑</h1>
+              <p class="text-[11.5px] text-mintPrimary mt-0.5">전날 이전 기록은 KST 기준 매일 자동 삭제돼요</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="location.reload()" class="px-3 py-1.5 rounded-full bg-surface border border-borderSubtle text-[12px] font-semibold text-primaryText">↻ 갱신</button>
+              <button type="button" onclick="location.href=location.pathname" class="px-3 py-1.5 rounded-full bg-pillActiveBg text-pillActiveText text-[12px] font-bold">앱으로</button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${logs.length === 0
+              ? '<div class="p-4 rounded-[16px] bg-surface border border-borderSubtle text-[13px] text-secondaryText">오늘 수집된 예약 기록이 아직 없어요.</div>'
+              : logs.map(item => `
+                <article class="p-4 rounded-[16px] bg-surface border border-borderSubtle space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-[14.5px] font-bold text-primaryText">${escHtml(item.title)}</h2>
+                    <span class="text-[11px] text-mutedText shrink-0">${escHtml(item.updatedAt || '')}</span>
+                  </div>
+                  <p class="text-[12.5px] text-primaryText/90 leading-relaxed whitespace-pre-line">${escHtml(item.content)}</p>
+                </article>
+              `).join('')}
+          </div>
+        </div>`;
+    }
+
     function initApp() {
       try {
+        purgeOldScheduledLogsKST();
+        const params = new URLSearchParams(location.search);
+        if (params.get('page') === 'schedule') {
+          renderScheduleDedicatedPage();
+          return;
+        }
         bindEvents();
         updatePomodoroDisplay();
         switchTab('pix');
