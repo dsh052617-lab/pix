@@ -265,6 +265,30 @@
 
         <!-- SUB-TAB A: ✓ 할 일 -->
         <div id="tasks-subview-todo" class="space-y-3.5">
+          <!-- 스터디 준비 Card -->
+          <div class="bg-surface border border-borderSubtle rounded-[16px] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[16px] font-bold text-primaryText">스터디 준비</h3>
+              <span class="text-[12px] text-secondaryText">매주 화요일</span>
+            </div>
+
+            <div class="bg-surfaceInner border border-borderSubtle border-l-[3px] border-l-accentBlue rounded-xl p-3.5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="study-card-title" class="text-[14px] font-bold text-primaryText">📚 경제 연구 학회 · 12/22(화)</span>
+                <span id="study-card-dday" class="px-2.5 py-0.5 rounded-full bg-accentBlue/20 text-accentBlue text-[11.5px] font-bold shrink-0">D-5</span>
+              </div>
+
+              <label class="flex items-center gap-2 text-[13px] text-secondaryText cursor-pointer select-none">
+                <input id="study-skip-checkbox" type="checkbox" class="w-4 h-4 rounded border-borderSubtle bg-surface accent-accentBlue" />
+                <span>이번 주 스터디 없음</span>
+              </label>
+
+              <div id="study-prep-rows" class="space-y-2.5"></div>
+
+              <p id="study-footer-status" class="text-[12.5px] text-secondaryText pt-1"></p>
+            </div>
+          </div>
+
           <div class="flex items-center justify-between pt-0.5">
             <div>
               <h2 class="text-[19px] font-bold text-primaryText">해야 할 일</h2>
@@ -295,30 +319,6 @@
 
           <!-- Task List -->
           <div id="todo-items-list" class="space-y-2"></div>
-
-          <!-- 스터디 준비 Card -->
-          <div class="bg-surface border border-borderSubtle rounded-[16px] p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-[16px] font-bold text-primaryText">스터디 준비</h3>
-              <span class="text-[12px] text-secondaryText">매주 화요일</span>
-            </div>
-
-            <div class="bg-surfaceInner border border-borderSubtle border-l-[3px] border-l-accentBlue rounded-xl p-3.5 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span id="study-card-title" class="text-[14px] font-bold text-primaryText">📚 경제 연구 학회 · 12/22(화)</span>
-                <span id="study-card-dday" class="px-2.5 py-0.5 rounded-full bg-accentBlue/20 text-accentBlue text-[11.5px] font-bold shrink-0">D-5</span>
-              </div>
-
-              <label class="flex items-center gap-2 text-[13px] text-secondaryText cursor-pointer select-none">
-                <input id="study-skip-checkbox" type="checkbox" class="w-4 h-4 rounded border-borderSubtle bg-surface accent-accentBlue" />
-                <span>이번 주 스터디 없음</span>
-              </label>
-
-              <div id="study-prep-rows" class="space-y-2.5"></div>
-
-              <p id="study-footer-status" class="text-[12.5px] text-secondaryText pt-1"></p>
-            </div>
-          </div>
 
           <!-- 학기 관리 Card (과제 · 온라인 강의 · 복습) -->
           <div class="bg-surface border border-borderSubtle rounded-[16px] p-4 space-y-2.5">
@@ -1647,13 +1647,16 @@
       });
 
       const allTasks = appData.tasks || [];
-      const filteredTasks = todoFilter === 'all' ? allTasks : allTasks.filter(t => t.cat === todoFilter);
-      document.getElementById('todo-subtitle').textContent = allTasks.length === 0
-        ? '지금 남은 할 일이 없어요 🎉'
-        : `남은 할 일 ${allTasks.length}개`;
+      const withinWeekTasks = allTasks
+        .filter(t => !t.end || diffDays(tStr, t.end) <= 7)
+        .sort((a, b) => (a.end || '9999-12-31').localeCompare(b.end || '9999-12-31'));
+      const filteredTasks = todoFilter === 'all' ? withinWeekTasks : withinWeekTasks.filter(t => t.cat === todoFilter);
+      document.getElementById('todo-subtitle').textContent = withinWeekTasks.length === 0
+        ? (allTasks.length === 0 ? '지금 남은 할 일이 없어요' : `마감 7일 이내 할 일이 없어요 (전체 ${allTasks.length}개)`)
+        : `마감 7일 이내 ${withinWeekTasks.length}개${allTasks.length > withinWeekTasks.length ? ` · 전체 ${allTasks.length}개` : ''}`;
 
       document.getElementById('todo-items-list').innerHTML = filteredTasks.length === 0
-        ? `<div class="p-4 rounded-[14px] bg-surface border border-borderSubtle text-center text-[12.5px] text-secondaryText">표시할 할 일이 없어요.</div>`
+        ? `<div class="p-4 rounded-[14px] bg-surface border border-borderSubtle text-center text-[12.5px] text-secondaryText">마감 7일 이내에 표시할 할 일이 없어요.</div>`
         : filteredTasks.map(tk => {
           const dDiff = tk.end ? diffDays(tStr, tk.end) : null;
           const dBadge = dDiff === null ? '' : (dDiff < 0 ? `D+${Math.abs(dDiff)}` : (dDiff === 0 ? 'D-Day' : `D-${dDiff}`));
@@ -3575,10 +3578,13 @@
       document.getElementById('btn-refresh-market-weather').addEventListener('click', refreshLiveNewsAndMarket);
 
       document.getElementById('btn-find-weekly10').addEventListener('click', async () => {
-        showToast('최근 6일 한국 경제·금융 이슈 10선을 찾는 중...');
-        const prompt = `오늘(${getActiveToday()}) 기준 최근 6일 한국 중심 주요 경제·금융 뉴스 최대 10개를 JSON 배열로만 출력해줘:
-[{"headline":"25자이내","summary":"한줄요약","why":"보고서·취업 의미 한줄","source":"언론사/기관","publishedAt":"YYYY-MM-DD HH:MM"}]`;
-        const res = await callGemini(prompt, '한국은행·기재부·금융위·KDI·연합뉴스·한경·매경 등 공신력 있는 출처만 사용해 JSON 배열로 출력해.', true);
+        showToast('해외 영문 기사 5개 · 국내 한글 기사 5선을 찾는 중...');
+        const prompt = `오늘(${getActiveToday()}) 기준 최근 7일 주요 경제·금융 뉴스 10개를 아래 구성으로 JSON 배열만 출력해줘:
+- 해외 영문 기사 5개 (Reuters, Bloomberg, Financial Times, WSJ, Economist, Fed, IMF 등 공신력 있는 영문 매체·기관. headline은 "[해외] 영문 원제목", summary와 why는 한국어 요약)
+- 국내 한글 기사 5개 (한국은행, 기재부, 금융위, KDI, 연합뉴스, 한경, 매경 등 공신력 있는 국내 매체·기관. headline은 "[국내] 기사 제목")
+형식:
+[{"headline":"제목","summary":"한줄요약","why":"보고서·취업 의미 한줄","source":"언론사/기관","publishedAt":"YYYY-MM-DD HH:MM"}]`;
+        const res = await callGemini(prompt, '해외 영문 기사 5개와 국내 한글 기사 5개, 총 10개를 공신력 있는 출처만 사용해 정확한 JSON 배열로 출력해.', true);
         if (res) {
           try {
             const m = res.match(/\[[\s\S]*\]/);
